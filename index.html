@@ -607,7 +607,7 @@ textarea.t:focus{outline:2px solid var(--blue);border-color:var(--blue)}
         <div class="note hidden" id="dyCopyMsg" aria-live="polite"></div>
         <small><span class="u">이 기기에만 저장돼요.</span> <span class="u">4주 뒤 포트폴리오 재료가 돼요.</span></small>
       </div>
-      <div class="foot"><button class="btn ghost" id="openHand" style="margin-bottom:8px">업무 인수인계서 다시 보기</button><button class="link" id="reset">사원증 다시 만들기</button><div class="note" style="margin-top:6px">화면 버전 1203-1000</div></div>
+      <div class="foot"><button class="btn ghost" id="openHand" style="margin-bottom:8px">업무 인수인계서 다시 보기</button><button class="link" id="reset">사원증 다시 만들기</button><div class="note" style="margin-top:6px">화면 버전 1211-1700</div></div>
     </aside>
   </div>
 </section>
@@ -621,7 +621,7 @@ textarea.t:focus{outline:2px solid var(--blue);border-color:var(--blue)}
       <h1 id="h-check" style="margin:10px 0 6px;font-size:22px;color:var(--navy)">금일 결재 전 점검표</h1>
       <div class="lead" style="font-size:14px"><span class="u">파일을 직접 열어 보고</span> <span class="u">본 숫자를 적어요.</span> <span class="u">체크 표시가 아니라 숫자예요.</span></div>
       <div class="note" style="margin-top:6px"><span class="u">적은 숫자는 이 기기에 저장돼요.</span> <span class="u">며칠에 걸쳐 채워도 돼요.</span></div>
-      <div class="seg c2 hidden" id="ckTabs" role="group" aria-label="점검표 주차"><button type="button" data-w="1">1주차 점검표</button><button type="button" data-w="2">2주차 점검표</button></div>
+      <div class="seg c3 hidden" id="ckTabs" role="group" aria-label="점검표 주차"><button type="button" data-w="1">1주차 점검표</button><button type="button" data-w="2">2주차 점검표</button><button type="button" data-w="3">3주차 점검표</button></div>
     </div>
 
     <div id="ckW1" style="display:flex;flex-direction:column;gap:14px">
@@ -667,6 +667,7 @@ textarea.t:focus{outline:2px solid var(--blue);border-color:var(--blue)}
     </div>
 
     <div id="ckW2" class="hidden" style="flex-direction:column;gap:14px"></div>
+    <div id="ckW3" class="hidden" style="flex-direction:column;gap:14px"></div>
 
     <div class="card" style="display:flex;flex-direction:column;gap:10px">
       <div style="font-size:14px" id="ckCount"></div>
@@ -714,15 +715,15 @@ textarea.t:focus{outline:2px solid var(--blue);border-color:var(--blue)}
 
     <div class="card">
       <h2 class="ck-h">1. 월마감 실행 기록</h2>
-      <div class="ck-open"><b>어디서</b><span><span class="u">숫자는 결재함의</span> <span class="u">「금일 결재 전 점검표」에</span> <span class="u">적어요.</span> <span class="u">3주차가 되면</span> <span class="u">3주차 칸이 열려요.</span></span></div>
+      <div class="ck-open"><b>어디서</b><span><span class="u">숫자는 결재함의</span> <span class="u">「금일 결재 전 점검표」에</span> <span class="u">3주차 칸에 적어요.</span></span></div>
       <div class="ck-open"><b>볼 것</b><span><span class="u">대사표에서 안 맞는 줄마다</span> <span class="u">판정과 사유를 적었는지,</span> <span class="u">11월에 다시 돌린 뒤</span> <span class="u">10월 숫자가 그대로인지</span></span></div>
       <button class="btn ghost" type="button" id="ceoToCheck">결재함 점검표 열기</button>
     </div>
 
     <div class="card">
       <h2 class="ck-h">2. 대표 보고 1장</h2>
-      <div class="ck-open"><b>열어 볼 파일</b><span><span class="u">04_산출물에 저장한</span> <span class="u">월결산 보고서</span></span></div>
-      <div class="ck-open ck-match"><b>맞춰 볼 곳</b><span><span class="u">보고서의 합계 →</span> <span class="u">대사표의 합계와 같은지.</span> <span class="u">화면에서 본 숫자와</span> <span class="u">파일 숫자가 같은지</span></span></div>
+      <div class="ck-open"><b>열어 볼 파일</b><span><span class="u">04_산출물의</span> <span class="u">보고.html과 보고.xlsx</span></span></div>
+      <div class="ck-open ck-match"><b>맞춰 볼 곳</b><span><span class="u">두 보고서의 합계 →</span> <span class="u">보고데이터.json과 같은지.</span> <span class="u">대사표에서 안 맞는 줄은</span> <span class="u">판정과 사유가 있는지</span></span></div>
       <details class="ck-real"><summary><b>실무라면</b><span><span class="u">대표에게 올리는</span> <span class="u">월 결산 요약 1장</span></span></summary><ul><li>전월 대비 늘거나 줄어든 항목과 이유</li><li>설명이 필요한 항목 목록</li><li>숫자는 장부와 대사를 마친 값만 쓴다</li></ul></details>
     </div>
 
@@ -838,12 +839,13 @@ textarea.t:focus{outline:2px solid var(--blue);border-color:var(--blue)}
 <script>
 /* ===== 강사 설정: 여기만 바꾸면 됩니다 ===== */
 var CONFIG = {
-  week: 2,                  // 지금 주차 (1~4). 4가 되면 포트폴리오용 파이프라인 복사가 열림
+  week: 3,                  // 지금 주차 (1~4). 4가 되면 포트폴리오용 파이프라인 복사가 열림
   season: '겨울',            // '봄' | '여름' | '가을' | '겨울' | 'auto'(달에 맞춰 자동)
   cohort: '1기',
   links: {
     week1: 'https://app.notion.com/p/AI-1-4143be1aead781b49b5fee3c087c3dc9?source=copy_link',  // 노션 부트캠프 1기(1주차 받은 자료 + 1주차 따라 하기)
     week2: 'https://app.notion.com/p/AI-1-4143be1aead781b49b5fee3c087c3dc9',  // 노션 부트캠프 1기(2주차 받은 자료 + 2주차 따라 하기)
+    week3: 'https://app.notion.com/p/AI-1-4143be1aead781b49b5fee3c087c3dc9',  // 노션 부트캠프 1기(3주차 받은 자료 + 3주차 따라 하기)
     question: 'https://docs.google.com/forms/d/e/1FAIpQLSem3CCEaJrt1jxoSuQWPL4-zoRsUwR4S1XxluZsoY7BXvsZ0A/viewform',  // 질문(업무 확인 요청) — 4주 내내 같은 링크
     submit: 'https://docs.google.com/forms/d/e/1FAIpQLSfMa9Pp7q-P6l136jZO3cEP6tHjIJ2cFKlAZpZC6EKUD1yYAg/viewform',     // 과제(결재 상신) — 4주 내내 같은 링크
     coffee: 'https://docs.google.com/forms/d/e/1FAIpQLSflo-wHJfQlNxSDmSAE80ZFjDIsx5meRlPCovatSwU78X0aNw/viewform'  // 커피챗 신청 폼 (3주차 동안 신청)
@@ -923,7 +925,8 @@ function seasonOf(){
 /* 주차별 머리말 · 내 상황 */
 (function(){
   var W={1:['1주차 · 첫 출근','1주차 · 통장과 카드 내역 정리','통장 3개 · 카드 3장,|모두 79건'],
-         2:['2주차 · 증빙 관리','2주차 · 증빙 관리와 부가세 신고 전 점검','카드 증빙 · 세금계산서,|확정본 79건에서 출발']}[CONFIG.week||1];
+         2:['2주차 · 증빙 관리','2주차 · 증빙 관리와 부가세 신고 전 점검','카드 증빙 · 세금계산서,|확정본 79건에서 출발'],
+         3:['3주차 · 월결산','3주차 · 10월 월결산 보고와 11월 마감','10월 확정본에서 출발,|11월 받은 자료 11개']}[CONFIG.week||1];
   if(!W)return;
   $('weekTag').textContent=W[0];$('briefWeek').textContent=W[1];
   $('briefDesk').innerHTML=W[2].split('|').map(function(x){return '<span class="u">'+esc(x)+'</span>'}).join(' ');
@@ -1126,15 +1129,32 @@ var CK2=[
   real:['AI에게 준 폴더에 영수증이 없는지 다시 본다. 영수증의 값은 카드 내역에 이미 있다','결재 문서에 붙이는 첨부 목록과 개수를 맞춰 본다'],
   f:[['w2_p_res','02_AI입력용/증빙/결의서의 사진 수'],['w2_p_rcpt','02_AI입력용 안의 영수증 사진 수'],['w2_p_prog','04_산출물의 이번 주 프로그램(.py) 수'],['w2_p_items','압축에 넣은 항목 수 (01_원자료 뺌)']]}
 ];
-var ckWeek=Math.min(Math.max(CONFIG.week||1,1),2);
+var CK3=[
+ {h:'1. 10월 보고서 핵심 숫자',st:'⑧ · ⑩',
+  open:'<code>04_산출물/보고.html</code>',
+  see:'보고서 맨 위 요약과|월별 손익에서|10월 숫자를 적어요.|현금 · 채권 · 채무는|10월 말 잔액이에요.',
+  match:'적은 숫자 →|<code>04_산출물/보고데이터.json</code>의|같은 항목과 같은지.|노션 ⑧-1 · ⑩의|「확인」 줄',
+  realS:'대표 보고 전|숫자 대조',
+  real:['보고서 숫자는 장부와 대사를 마친 값만 쓴다','보고서에 쓴 숫자마다 원천 파일과 행을 찾을 수 있어야 한다'],
+  f:[['w3_cash','현금 (10월 말)'],['w3_ar','채권 (10월 말)'],['w3_ap','채무 (10월 말)'],['w3_gp','매출총이익 (10월)'],['w3_op','영업이익 (10월)']]},
+ {h:'2. 세 합계 검산',st:'⑪ · 11월 준비 ①',
+  open:'⑪과 11월 준비 ①의|AI 답',
+  see:'11월 준비 ①에서|월마감이 알려 준|세 합계 값을 적어요.',
+  match:'보고.html = 보고.xlsx =|보고데이터.json이고|다른 항목이 0개인지.|같을 때만 확정하고|<code>보고서_보관/2026-10</code>에 보관',
+  realS:'확정 전|마지막 확인',
+  real:['세 값이 다르면 확정하지 않고 시안으로 둔다','확정은 작업자가 한다. 확정한 파일만 다음 달 전월 숫자로 쓴다'],
+  f:[['w3_sum3','세 합계']]}
+];
+var ckWeek=Math.min(Math.max(CONFIG.week||1,1),3);
 function ckData(){var k='ck'+ckWeek;me[k]=me[k]||{};return me[k]}
 function numInput(key,label){
   var v=esc(ckData()[key]||'');
   return '<input class="num'+(v?' filled':'')+'" inputmode="numeric" autocomplete="off" data-k="'+key+'" aria-label="'+esc(label)+'" value="'+v+'">';
 }
 function ckU(s){return s.split('|').map(function(x){return '<span class="u">'+x+'</span>'}).join(' ')}
-function drawCheck2(){
-  var h=CK2.map(function(b){
+function drawCheckB(){
+  var CK=ckWeek===3?CK3:CK2;
+  var h=CK.map(function(b){
     return '<div class="card"><h2 class="ck-h">'+esc(b.h)+(b.st?' <small>('+b.st+')</small>':'')+'</h2>'+
       '<div class="ck-open"><b>열어 볼 '+(b.st?'파일':'곳')+'</b><span>'+ckU(b.open)+'</span></div>'+
       (b.see?'<div class="ck-open"><b>볼 것</b><span>'+ckU(b.see)+'</span></div>':'')+
@@ -1142,6 +1162,18 @@ function drawCheck2(){
       '<details class="ck-real"><summary><b>실무라면</b><span>'+ckU(b.realS)+'</span></summary><ul>'+b.real.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul></details>'+
       '<div class="ck-grid">'+b.f.map(function(c){return '<label>'+esc(c[1])+numInput(c[0],c[1])+'</label>'}).join('')+'</div></div>';
   }).join('');
+  if(ckWeek===3){
+  h+='<div class="card"><h2 class="ck-h">3. 11월에 멈춘 곳과 내가 정한 답</h2>'+
+    '<div class="ck-open"><b>열어 볼 파일</b><span>'+ckU('<code>마감_2026-11/04_산출물</code>의|진행기록')+'</span></div>'+
+    '<div class="ck-open ck-match"><b>맞춰 볼 곳</b><span>'+ckU('진행기록의 「사람 결정」 한 줄 →|제출메모에 옮긴 줄과 같은지')+'</span></div>'+
+    '<details class="ck-real"><summary><b>실무라면</b><span>'+ckU('마감 기한 뒤|도착한 자료')+'</span></summary><ul><li>늦게 온 자료를 몇 월에 반영할지는 담당자가 정하고, 정한 이유를 기록으로 남긴다</li></ul></details>'+
+    '<label for="ckDiff3" class="ck-open" style="display:block">'+ckU('어디서 멈췄는지와|내가 정한 반영 월,|그렇게 정한 이유를 적어요.')+'</label>'+
+    '<textarea id="ckDiff3" class="t" rows="3" maxlength="400" style="width:100%;height:auto;padding:10px 14px;resize:vertical;line-height:1.6"></textarea></div>';
+  $('ckW3').innerHTML=h;
+  $('ckDiff3').value=ckData().diff||'';
+  $('ckDiff3').addEventListener('input',function(){ckData().diff=this.value;save(me)});
+  return;
+  }
   h+='<div class="card"><h2 class="ck-h">7. 노션 「확인」 줄과 다른 곳</h2>'+
     '<div class="ck-open"><b>열어 볼 곳</b><span>'+ckU('노션 2주차 따라 하기의|단계별 「확인」 줄')+'</span></div>'+
     '<div class="ck-open ck-match"><b>맞춰 볼 곳</b><span>'+ckU('1~6번에 적은 숫자 중|「확인」 줄과 맞지 않는 것,|AI가 틀리게 처리한 곳')+'</span></div>'+
@@ -1158,6 +1190,7 @@ function drawCheck(){
   Array.prototype.forEach.call($('ckTabs').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-w')===ckWeek))});
   $('ckW1').style.display=ckWeek===1?'flex':'none';
   $('ckW2').classList.toggle('hidden',ckWeek!==2);$('ckW2').style.display=ckWeek===2?'flex':'none';
+  $('ckW3').classList.toggle('hidden',ckWeek!==3);$('ckW3').style.display=ckWeek===3?'flex':'none';
   if(ckWeek===1){
     $('ckFiles').querySelector('tbody').innerHTML=CK_FILES.map(function(f){
       return '<tr><td>'+f+'</td>'+CK_COLS.map(function(c){return '<td data-l="'+esc(c[1])+'">'+numInput(f+'_'+c[0],f+' '+c[1])+'</td>'}).join('')+'</tr>';
@@ -1165,7 +1198,7 @@ function drawCheck(){
     $('ckTotal').innerHTML=CK_TOTAL.map(function(c){return '<label>'+esc(c[1])+numInput(c[0],c[1])+'</label>'}).join('');
     $('ckPack').innerHTML=CK_PACK.map(function(c){return '<label>'+esc(c[1])+numInput(c[0],c[1])+'</label>'}).join('');
     $('ckDiff').value=ckData().diff||'';
-  }else{drawCheck2()}
+  }else{drawCheckB()}
   Array.prototype.forEach.call(document.querySelectorAll('#ckW'+ckWeek+' .num'),function(i){
     i.addEventListener('input',function(){
       var raw=i.value.replace(/[^0-9,\-]/g,'');
@@ -1184,6 +1217,7 @@ Array.prototype.forEach.call($('ckTabs').querySelectorAll('button'),function(b){
 });
 function ckKeys(){
   var k=[];
+  if(ckWeek===3){CK3.forEach(function(b){b.f.forEach(function(c){k.push(c[0])})});return k}
   if(ckWeek===2){CK2.forEach(function(b){b.f.forEach(function(c){k.push(c[0])})});return k}
   CK_FILES.forEach(function(f){CK_COLS.forEach(function(c){k.push(f+'_'+c[0])})});
   CK_TOTAL.forEach(function(c){k.push(c[0])});CK_PACK.forEach(function(c){k.push(c[0])});return k;
@@ -1196,7 +1230,10 @@ $('ckDiff').addEventListener('input',function(){ckData().diff=this.value;save(me
 function ckText(){
   var d=ckData(),v=function(k){return d[k]||'미기입'},L=[],last;
   L.push('[금일 결재 전 점검표 · '+ckWeek+'주차 · '+(me.name||'')+']');
-  if(ckWeek===2){
+  if(ckWeek===3){
+    CK3.forEach(function(b){L.push(b.h+(b.st?' ('+b.st+')':''));b.f.forEach(function(c){L.push(c[1]+': '+v(c[0]))})});
+    L.push('3. 11월에 멈춘 곳과 내가 정한 답: '+((d.diff||'').trim()||'미기입'));last='4';
+  }else if(ckWeek===2){
     CK2.forEach(function(b){L.push(b.h+(b.st?' ('+b.st+')':''));b.f.forEach(function(c){L.push(c[1]+': '+v(c[0]))})});
     L.push('7. 노션 「확인」 줄과 다른 곳: '+((d.diff||'').trim()||'미기입'));last='8';
   }else{
@@ -1221,7 +1258,7 @@ $('ckCopy').onclick=function(){
     '마감 폴더 압축 파일을 올리고 제출'
   ]);
 };
-function openCheck(){ckWeek=Math.min(Math.max(CONFIG.week||1,1),2);drawCheck();show('scrCheck')}
+function openCheck(){ckWeek=Math.min(Math.max(CONFIG.week||1,1),3);drawCheck();show('scrCheck')}
 $('ckBack').onclick=function(){show('scrOffice')};
 
 
@@ -1510,7 +1547,11 @@ var WEEKS=[
   {w:2,start:'2026-12-03',job:'증빙 관리',jo:'를',days:{
     4:['영업팀 동료가|결의서 없는 카드 건을 들고 와요.','모르는 게 무엇인지|생각해 두세요.'],
     5:['내일 23:59가 마감이에요.','공제 판정은|기준표와 한 번 더 맞춰 봐요.'],
-    6:['오늘 23:59가 마감이에요.','부가세 점검표부터|채워 보세요.']}}
+    6:['오늘 23:59가 마감이에요.','부가세 점검표부터|채워 보세요.']}},
+  {w:3,start:'2026-12-10',job:'10월 월결산과 11월 마감',jo:'을',days:{
+    4:['오늘 영상 ④-2가|공개돼요.','11월 마감은|첫 멈춤까지만 하면 돼요.'],
+    5:['내일 23:59가 마감이에요.','⑪ 세 합계가 같은지|먼저 확인해 두세요.'],
+    6:['오늘 23:59가 마감이에요.','진행기록의 「사람 결정」 한 줄을|제출메모에 옮겼는지 봐요.']}}
 ];
 function pD(s){var p=String(s).split('-');return new Date(+p[0],p[1]-1,+p[2])}
 function dDiff(a,b){var x=new Date(a.getFullYear(),a.getMonth(),a.getDate()),y=new Date(b.getFullYear(),b.getMonth(),b.getDate());return Math.round((x-y)/864e5)}
