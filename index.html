@@ -607,7 +607,7 @@ textarea.t:focus{outline:2px solid var(--blue);border-color:var(--blue)}
         <div class="note hidden" id="dyCopyMsg" aria-live="polite"></div>
         <small><span class="u">이 기기에만 저장돼요.</span> <span class="u">4주 뒤 포트폴리오 재료가 돼요.</span></small>
       </div>
-      <div class="foot"><button class="btn ghost" id="openHand" style="margin-bottom:8px">업무 인수인계서 다시 보기</button><button class="link" id="reset">사원증 다시 만들기</button><div class="note" style="margin-top:6px">화면 버전 1211-1700</div></div>
+      <div class="foot"><button class="btn ghost" id="openHand" style="margin-bottom:8px">업무 인수인계서 다시 보기</button><button class="link" id="reset">사원증 다시 만들기</button><div class="note" style="margin-top:6px">화면 버전 1211-1730</div></div>
     </aside>
   </div>
 </section>
@@ -733,8 +733,8 @@ textarea.t:focus{outline:2px solid var(--blue);border-color:var(--blue)}
       <div class="qa"><label for="ev1">① 이번 달 내가 잡은 AI 실수 한 건</label><textarea class="t" id="ev1" rows="2" maxlength="300" placeholder="무엇이 틀렸고, 어떻게 알아챘는지"></textarea></div>
       <div class="qa"><label for="ev2">② 아직 사람이 해야 하는 일</label><textarea class="t" id="ev2" rows="2" maxlength="300" placeholder="AI에게 맡기지 않은 일과 그 이유"></textarea></div>
       <div class="qa"><label for="ev3">③ 4주차에 만들어 볼 업무</label><textarea class="t" id="ev3" rows="2" maxlength="300" placeholder="업종과 반복 업무 하나"></textarea></div>
-      <div class="dest"><span><b>붙일 곳</b> <span class="u">마감_2026-10/제출메모.md →</span> <span class="u">「수습 평가」</span></span><span><b>언제</b> <span class="u">3주차 결재 상신 전</span></span></div>
-      <button class="btn ghost" type="button" id="evCopy">수습 평가 복사하기</button>
+      <div class="dest"><span><b>내는 곳</b> <span class="u">따로 붙이지 않아요.</span> <span class="u">결재함 3주차 점검표를 복사하면</span> <span class="u">함께 들어가요.</span></span><span><b>언제</b> <span class="u">3주차 결재 상신 전</span></span></div>
+      <button class="btn ghost" type="button" id="evCopy">결재함 점검표 열기</button>
       <div class="note" id="evMsg" aria-live="polite" style="margin-top:6px"></div>
     </div>
 
@@ -1169,7 +1169,13 @@ function drawCheckB(){
     '<details class="ck-real"><summary><b>실무라면</b><span>'+ckU('마감 기한 뒤|도착한 자료')+'</span></summary><ul><li>늦게 온 자료를 몇 월에 반영할지는 담당자가 정하고, 정한 이유를 기록으로 남긴다</li></ul></details>'+
     '<label for="ckDiff3" class="ck-open" style="display:block">'+ckU('어디서 멈췄는지와|내가 정한 반영 월,|그렇게 정한 이유를 적어요.')+'</label>'+
     '<textarea id="ckDiff3" class="t" rows="3" maxlength="400" style="width:100%;height:auto;padding:10px 14px;resize:vertical;line-height:1.6"></textarea></div>';
+  var evN=EVQ.filter(function(q){return ((me.ev||{})[q[0]]||'').trim()}).length;
+  h+='<div class="card"><h2 class="ck-h">4. 수습 평가 <small>(대표실)</small></h2>'+
+    '<div class="ck-open"><b>적는 곳</b><span>'+ckU('사무실 대표실의|수습 평가 세 칸')+'</span></div>'+
+    '<div class="ck-open ck-match"><b>지금</b><span>'+ckU('세 칸 중 <b>'+evN+'칸</b>을 적었어요.|아래 「점검표 복사하기」를 누르면|함께 복사돼요.')+'</span></div>'+
+    '<button class="btn ghost" type="button" id="ckToCeo">대표실에서 적기</button></div>';
   $('ckW3').innerHTML=h;
+  $('ckToCeo').onclick=function(){openCeo()};
   $('ckDiff3').value=ckData().diff||'';
   $('ckDiff3').addEventListener('input',function(){ckData().diff=this.value;save(me)});
   return;
@@ -1232,7 +1238,9 @@ function ckText(){
   L.push('[금일 결재 전 점검표 · '+ckWeek+'주차 · '+(me.name||'')+']');
   if(ckWeek===3){
     CK3.forEach(function(b){L.push(b.h+(b.st?' ('+b.st+')':''));b.f.forEach(function(c){L.push(c[1]+': '+v(c[0]))})});
-    L.push('3. 11월에 멈춘 곳과 내가 정한 답: '+((d.diff||'').trim()||'미기입'));last='4';
+    L.push('3. 11월에 멈춘 곳과 내가 정한 답: '+((d.diff||'').trim()||'미기입'));
+    L.push('4. 수습 평가 (자기 평가)');
+    EVQ.forEach(function(q){L.push('- '+q[1]+': '+(((me.ev||{})[q[0]]||'').trim()||'미기입'))});last='5';
   }else if(ckWeek===2){
     CK2.forEach(function(b){L.push(b.h+(b.st?' ('+b.st+')':''));b.f.forEach(function(c){L.push(c[1]+': '+v(c[0]))})});
     L.push('7. 노션 「확인」 줄과 다른 곳: '+((d.diff||'').trim()||'미기입'));last='8';
@@ -1521,11 +1529,8 @@ function openMeet(){drawDs();drawRv();
 $('ceoBack').onclick=$('meetBack').onclick=function(){show('scrOffice')};
 $('ceoToCheck').onclick=openCheck;$('meetTools').onclick=openTools;
 $('ceoCoffee').onclick=function(){var u=CONFIG.links.coffee;if(u)window.open(u,'_blank','noopener')};
-$('evCopy').onclick=function(){
-  var v=function(id){return (me.ev&&me.ev[id]||'').trim()||'(아직 안 적음)'};
-  var t='## 수습 평가 (자기 평가)\n- 이번 달 내가 잡은 AI 실수 한 건: '+v('ev1')+'\n- 아직 사람이 해야 하는 일: '+v('ev2')+'\n- 4주차에 만들어 볼 업무: '+v('ev3')+'\n';
-  copyFlow(t,$('evMsg'),['Code 탭에서 <code>마감_2026-10/제출메모.md</code> 열기','「수습 평가」 아래에 '+PASTE,'저장한 뒤 3주차 결재 상신']);
-};
+var EVQ=[['ev1','이번 달 내가 잡은 AI 실수 한 건'],['ev2','아직 사람이 해야 하는 일'],['ev3','4주차에 만들어 볼 업무']];
+$('evCopy').onclick=function(){openCheck()};
 $('rvCopy').onclick=function(){
   var L=['[전환 소감] '+(me.name||'')];
   RVQ.forEach(function(x){L.push(x.q.replace(/^[①-⑥] /,'- ')+': '+(((me.rv||{})[x.id]||'').trim()||'(아직 안 적음)'))});
