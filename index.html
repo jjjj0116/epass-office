@@ -607,7 +607,7 @@ textarea.t:focus{outline:2px solid var(--blue);border-color:var(--blue)}
         <div class="note hidden" id="dyCopyMsg" aria-live="polite"></div>
         <small><span class="u">이 기기에만 저장돼요.</span> <span class="u">4주 뒤 포트폴리오 재료가 돼요.</span></small>
       </div>
-      <div class="foot"><button class="btn ghost" id="openHand" style="margin-bottom:8px">업무 인수인계서 다시 보기</button><button class="link" id="reset">사원증 다시 만들기</button><div class="note" style="margin-top:6px">화면 버전 1215-1200</div></div>
+      <div class="foot"><button class="btn ghost" id="openHand" style="margin-bottom:8px">업무 인수인계서 다시 보기</button><button class="link" id="reset">사원증 다시 만들기</button><div class="note" style="margin-top:6px">화면 버전 1215-0935</div></div>
     </aside>
   </div>
 </section>
@@ -711,13 +711,13 @@ textarea.t:focus{outline:2px solid var(--blue);border-color:var(--blue)}
     <div class="card">
       <span class="kicker">대표실 · 3주차</span>
       <h1 id="h-ceo" style="margin:10px 0 6px;font-size:22px;color:var(--navy)">월마감 보고 결재</h1>
-      <div class="lead" style="font-size:14px"><span class="u">10월 마감을 확정하고</span> <span class="u">11월 자료로 다시 돌린 뒤,</span> <span class="u">대표님께 한 장으로 보고해요.</span></div>
+      <div class="lead" style="font-size:14px"><span class="u">10월 마감을 확정하고</span> <span class="u">11월 자료로 같은 도구를 다시 실행한 뒤,</span> <span class="u">대표님께 한 장으로 보고해요.</span></div>
     </div>
 
     <div class="card">
       <h2 class="ck-h">1. 월마감 실행 기록</h2>
       <div class="ck-open"><b>어디서</b><span><span class="u">숫자는 결재함의</span> <span class="u">「금일 결재 전 점검표」에</span> <span class="u">3주차 칸에 적어요.</span></span></div>
-      <div class="ck-open"><b>볼 것</b><span><span class="u">대사표에서 안 맞는 줄마다</span> <span class="u">판정과 사유를 적었는지,</span> <span class="u">11월에 다시 돌린 뒤</span> <span class="u">10월 숫자가 그대로인지</span></span></div>
+      <div class="ck-open"><b>볼 것</b><span><span class="u">대사표에서 안 맞는 줄마다</span> <span class="u">판정과 사유를 적었는지,</span> <span class="u">11월에 다시 실행한 뒤</span> <span class="u">10월 숫자가 그대로인지</span></span></div>
       <button class="btn ghost" type="button" id="ceoToCheck">결재함 점검표 열기</button>
     </div>
 
@@ -785,8 +785,8 @@ textarea.t:focus{outline:2px solid var(--blue);border-color:var(--blue)}
       <table class="lv-tb"><thead><tr><th>수준</th><th>쉬운 말</th><th>1~3주차에서는</th></tr></thead><tbody>
         <tr><th>안 함</th><td>사람이 그대로 해요</td><td>정답앵커 대사 판정, 결재</td></tr>
         <tr><th>채팅</th><td>그때그때 AI에게 물어보고 시켜요</td><td>1주차 도우미에게 문장 받기</td></tr>
-        <tr><th>정해 둔 순서대로<br>자동 실행</th><td>한 번 만든 프로그램·스킬을 매달 다시 돌려요</td><td><code>.py</code> 프로그램, 3주차 스킬</td></tr>
-        <tr><th>에이전트</th><td>AI가 상황을 보고 다음 할 일을 정하고, 정해 둔 지점에서 멈춰 사람에게 물어요</td><td>3주차 11월 마감 다시 돌리기(멈추는 장치 CLAUDE.md)</td></tr>
+        <tr><th>파이프라인</th><td>한 번 만든 프로그램을 매달 같은 순서로 실행해요</td><td><code>.py</code> 프로그램, <code>월마감.py</code></td></tr>
+        <tr><th>AI 에이전트</th><td>AI가 상황을 보고 다음 할 일을 정하고, 정해 둔 지점에서 멈춰 사람에게 물어요</td><td>3주차 월마감 스킬(멈출 조건은 CLAUDE.md)</td></tr>
       </tbody></table>
       <div id="dsQ"></div>
       <div class="seg c2" id="dsLv" role="group" aria-label="자동화 수준 고르기"></div>
@@ -886,7 +886,7 @@ var ZONES = [
    lines:['막히면 언제든|「업무 확인 요청」을 올려요.','질문지는 하나예요.|맨 위에서 주차와 날짜를 골라요.','답은 평일 24:00 전에|한 번에 와요.','여럿이 같은 곳에서 막히면|오픈채팅에 공통으로 답해요.'],
    real:'질문 구글폼에|막힌 곳을 적어 보내요.',act:'업무 확인 요청 쓰기',link:'question'},
   {id:'tools',x:558,y:344,w:74,h:148,cx:-62,cy:152,tx:690,ty:500,chip:'AI 에이전트',title:'AI 에이전트',week:'매주',st:'열림',
-   lines:['내가 만든 프로그램과 기준표가|AI 에이전트의 도구로 모여요.','하나 만들 때마다|파일 이름을 적어 등록해요.','3주차에는 도구가 모여|AI 에이전트가|다음 달 마감을 돌려요.'],
+   lines:['내가 만든 프로그램과 기준표가|AI 에이전트의 도구로 모여요.','하나 만들 때마다|파일 이름을 적어 등록해요.','3주차에는 도구가 모여|AI 에이전트가|다음 달 마감을 실행해요.'],
    real:'파일은 지금처럼|04_산출물에 두고,|여기서는 목록만 모아 봐요.',act:'AI 에이전트 열기',tools:true},
   {id:'tray',x:818,y:424,w:100,h:64,cx:-4,cy:70,tx:780,ty:432,chip:'결재함 · 매주',title:'결재함',week:'매주',st:'열림',
    lines:['한 주 업무를 마치면|「결재 상신」을 해요.','올리기 전에 점검표에|건수와 합계를 직접 적고|「점검표 복사하기」를 눌러요.','결재 의견은|승인 · 보완 요청 · 반려 중 하나로|금요일에 이메일로 와요.','승인되면 팀장이|사원증에 도장을 찍어 줘요.','반려되면 사유를 보고|고쳐서 다시 올리면 돼요.'],
@@ -897,7 +897,7 @@ var ZONES = [
    lines:['4주차 주제를 정하기 전에|팀장과 15분 커피챗을|할 수 있어요.','고를 업종이나 반복 업무가|고민되면 신청해요.','12/12(토)·12/13(일) 오후에|온라인 채팅으로 만나요.','신청은 12/11(금) 18:00까지|받아요.'],
    real:'신청서에서 가능한 시간을|모두 고르면 그중 하나를|배정해 접속 링크와 함께|이메일로 보내 드려요.',act:'커피챗 신청하기',link:'coffee'},
   {id:'ceo',x:696,y:0,w:320,h:240,cx:12,cy:12,tx:822,ty:250,open:3,ceo:true,chip:'대표실 · 3주차',title:'대표실',week:'3주차',st:'잠김',
-   lines:['11월 자료가 오면|10월에 만든 도구를|다시 돌려요.','혼자 다음 달 마감을 해내면|대표에게 월결산을 보고해요.','이 과정이|정직원 전환의 근거가 돼요.'],real:'3주차에 열려요.'},
+   lines:['11월 자료가 오면|10월에 만든 도구를|다시 실행해요.','혼자 다음 달 마감을 해내면|대표에게 월결산을 보고해요.','이 과정이|정직원 전환의 근거가 돼요.'],real:'3주차에 열려요.'},
   {id:'meeting',x:0,y:0,w:320,h:240,cx:12,cy:12,tx:146,ty:250,open:4,meet:true,chip:'회의실 · 4주차',title:'회의실',week:'4주차',st:'잠김',
    lines:['업종 하나를 골라|반복 업무 하나를|직접 설계해요.','4주 동안의 기록을 모아|나만의 업무 포트폴리오를|만들어 제출해요.','정직원 전환 소감을 남기면|임명장을 받아요.'],real:'4주차에 열려요.'},
   {id:'door',x:30,y:740,w:140,h:64,cx:18,cy:-26,tx:86,ty:744,chip:'출입구 · 매일',title:'출입구',week:'매일',st:'열림',
@@ -1543,7 +1543,7 @@ window.addEventListener('resize',fit);
 /* 주차에 따라 대표실(3주차)·회의실(4주차) 열기 */
 ZONES.forEach(function(z){if(z.open){z.lock=CONFIG.week<z.open;if(!z.lock){z.st='열림'}}});
 (function(){var c=ZONES.filter(function(z){return z.id==='ceo'})[0],m=ZONES.filter(function(z){return z.id==='meeting'})[0];
-  if(!c.lock){$('veilCeo').style.display='none';c.lines=['10월 마감을 확정하고|11월 자료로 다시 돌린 뒤|대표님께 한 장으로 보고해요.','인턴 3주를 돌아보는|수습 평가도 여기서 써요.'];c.real='보고서는 04_산출물에 두고,|수습 평가는 제출메모에|붙여 넣어요.'}
+  if(!c.lock){$('veilCeo').style.display='none';c.lines=['10월 마감을 확정하고|11월 자료로 같은 도구를 다시 실행한 뒤|대표님께 한 장으로 보고해요.','인턴 3주를 돌아보는|수습 평가도 여기서 써요.'];c.real='보고서는 04_산출물에 두고,|수습 평가는 제출메모에|붙여 넣어요.'}
   if(!m.lock){$('veilMeet').style.display='none';m.real='포트폴리오 제출과 전환 소감을|마치면 12/24(목)에|임명 코드가 와요.'}
 })();
 
@@ -1566,7 +1566,7 @@ function drawRv(){
 
 /* 4주차 내 업무 설계표 (이 기기에 저장) */
 var WHO=[['AI','who-ai'],['사람','who-hu'],['금지','who-no']];
-var LV=['안 함','채팅','정해 둔 순서대로 자동 실행','에이전트'];
+var LV=['안 함','채팅','파이프라인','AI 에이전트'];
 var WHY={'AI':['답이 하나로 정해지는 변환·계산이라서','같은 기준으로 대조·분류하는 일이라서','매달 같은 순서로 반복해서','AI가 초안을 만들고 사람이 검토하면 돼서'],
  '사람':['금액이나 계정을 최종 확정하는 단계라서','원본 서류를 직접 봐야 해서','기준에 없는 판단이 필요해서','거래처나 담당자에게 확인해야 해서'],
  '금지':['돈이 실제로 움직이는 단계라서','승인·결재 권한이 필요한 단계라서','원자료나 개인정보를 AI가 보면 안 돼서']};
@@ -1576,9 +1576,9 @@ var NEO=[
  {k:'lim',lb:'보고할 때 함께 적을 한계는?',op:['해석과 예측은 확정이 아니라는 것','원인은 담당자 확인이 필요하다는 것','비교할 기간이 짧다는 것']}];
 var LVWHY={'안 함':['돈이 움직이거나 최종 확정하는 업무라서','자동화할 만큼 자주 하지 않아서'],
  '채팅':['매번 상황이 달라 그때그때 물어봐야 해서','한 번만 하는 업무라서'],
- '정해 둔 순서대로 자동 실행':['매달 반복하고 순서가 정해져 있어서','같은 기준으로 다시 돌려도 결과가 같아서'],
- '에이전트':['상황에 따라 다음 할 일이 달라져서','자료를 훑고 확인이 필요한 건만 골라야 해서']};
-var DSQ=[{q:'돈이 실제로 움직이거나 최종 확정을 하는 업무인가요?',y:'rec:안 함',n:1},{q:'다음 달에도 같은 방식으로 다시 하는 업무인가요?',y:2,n:'rec:채팅'},{q:'할 일의 순서를 미리 다 정해 둘 수 있나요?',y:'rec:정해 둔 순서대로 자동 실행',n:'rec:에이전트'}];
+ '파이프라인':['매달 반복하고 순서가 정해져 있어서','같은 기준으로 다시 실행해도 결과가 같아서'],
+ 'AI 에이전트':['상황에 따라 다음 할 일이 달라져서','자료를 훑고 확인이 필요한 건만 골라야 해서']};
+var DSQ=[{q:'돈이 실제로 움직이거나 최종 확정을 하는 업무인가요?',y:'rec:안 함',n:1},{q:'다음 달에도 같은 방식으로 다시 하는 업무인가요?',y:2,n:'rec:채팅'},{q:'할 일의 순서를 미리 다 정해 둘 수 있나요?',y:'rec:파이프라인',n:'rec:AI 에이전트'}];
 function ds(){me.ds=me.ds||{name:'',rows:[{},{},{},{}],lv:'',why:'',qa:[]};return me.ds}
 function drawDs(){
   var d=ds();$('dsName').value=d.name||'';$('dsName').oninput=function(){d.name=this.value;save(me)};
